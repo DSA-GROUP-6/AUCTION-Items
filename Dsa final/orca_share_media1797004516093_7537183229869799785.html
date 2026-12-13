@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body>
+  <main class="card">
+    <div class="bar">
+      <h1 id="hi">Home</h1>
+      <button class="ghost" id="out">Log out</button>
+    </div>
+    <p class="sub">Dito ilalagay ang live auctions, posting items, at winner list.</p>
+  </main>
+  <script>
+    fetch('/api/me').then(r => r.json()).then(d => {
+      if (d.username) document.getElementById('hi').textContent = 'Hi, ' + d.username;
+    });
+    document.getElementById('out').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      location.href = '/index.html';
+    });
+  </script>
+</body>
+</html>

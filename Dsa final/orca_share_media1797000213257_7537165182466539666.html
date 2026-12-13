@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auction</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="topline"><span>Hot finds. More savings. Real value</span><span>FAQs · Contact us</span></div>
+
+  <div class="hero">
+    <div class="profile">
+      <a href="/profile" aria-label="My profile"><svg class="avatar" viewBox="0 0 100 100" role="img" aria-label="Profile picture"><circle cx="50" cy="50" r="49" fill="#e9e9e9" stroke="#555" stroke-width="2"/><circle cx="50" cy="38" r="15" fill="none" stroke="#555" stroke-width="3"/><path d="M20 82c4-20 18-26 30-26s26 6 30 26" fill="none" stroke="#555" stroke-width="3"/></svg></a>
+      <p>Name: <b id="p-name">Guest</b></p>
+      <p>Id: <b id="p-id">-</b></p>
+    </div>
+  </div>
+
+  <div class="bar">
+    <a class="brand" href="/"><img src="/logo.svg" alt=""><span>Auction</span></a>
+    <form id="search" role="search"><input id="q" placeholder="Search" aria-label="Search auctions"><button aria-label="Search">&#9906;</button></form>
+    <div id="who"><a class="pill" href="/login">Log in</a><a class="pill" href="/register">Register</a></div>
+  </div>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-view="home" class="on">Home</button>
+    <button data-view="bids">View Bids</button>
+    <button data-view="post">Post Bids</button>
+    <button data-view="mine">My Bids</button>
+  </nav>
+
+  <div class="body">
+    <aside>
+      <div class="cats">
+        <h2>Categories</h2>
+        <div id="cat-list"></div>
+        <button class="pill" id="all-cats">See all Categories</button>
+      </div>
+      <div class="review">
+        <h3>Customer review</h3>
+        <p><b>L*** T.</b> &#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>Good product. I bought this office chair a year ago and it is still working well.</p>
+      </div>
+    </aside>
+
+    <div id="views">
+      <section id="v-home">
+        <div class="strip"><span>Recommended for you</span><button class="link" id="see-all">See all &rarr;</button></div>
+        <div id="grid"></div>
+        <p id="no-lots" class="note" hidden>No auctions match.</p>
+        <div id="pages"></div>
+        <div class="strip winners-h"><span>Auction winners</span></div>
+        <ul id="winners"></ul>
+        <p id="no-winners" class="note" hidden>No winners yet.</p>
+      </section>
+
+      <section id="v-bids" hidden>
+        <div class="strip"><span>View bids</span></div>
+        <div class="split">
+          <ul id="lot-list"></ul>
+          <div id="detail" aria-live="polite">
+            <p id="pick" class="note">Choose a lot to see its bids.</p>
+            <div id="lot" hidden>
+              <h2 id="d-title"></h2>
+              <p id="d-meta" class="note"></p>
+              <p id="d-status"></p>
+              <p id="d-high" class="high"></p>
+              <form id="bid-form" hidden>
+                <label>Your bid <input name="amount" inputmode="decimal" required></label>
+                <button type="submit" class="go">Place bid</button>
+              </form>
+              <p id="signin-hint" class="note" hidden><a href="/login">Log in</a> to place a bid.</p>
+              <p class="msg" id="bid-msg" role="alert"></p>
+              <button id="close-btn" class="link" hidden>Close this auction now</button>
+              <h3>Bids, highest first</h3>
+              <ol id="d-bids"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-mine" hidden>
+        <div class="strip"><span>My bids</span></div>
+        <p id="mine-note" class="note"></p>
+        <ul id="mine-list"></ul>
+      </section>
+
+      <section id="v-post" hidden>
+        <div class="strip"><span>Post an auction</span></div>
+        <p id="post-note" class="note"></p>
+        <form id="create-form" hidden>
+          <label>Title <input name="title" required maxlength="100"></label>
+          <label>Category <select name="category" id="cat-select" required></select></label>
+          <label>Image link (optional) <input name="image" placeholder="https://..."></label>
+          <label>Minimum bid <input name="minBid" inputmode="decimal" required placeholder="10.00"></label>
+          <label>Bid increment <input name="increment" inputmode="decimal" required placeholder="1.00"></label>
+          <label>Starts in (minutes) <input name="startDelayMin" type="number" min="0" value="0" required></label>
+          <label>Runs for (minutes) <input name="durationMin" type="number" min="1" value="10" required></label>
+          <button type="submit" class="go">Post auction</button>
+          <p class="msg" id="create-msg" role="alert"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-brand">
+      <img src="/logo.svg" alt="Auction logo">
+      <p>Philippine trusted auction marketplace for retail and auctions since 2026.</p>
+      <p>auctionph@gmail.com<br>0912 345 6789</p>
+      <p class="stores"><span>Google Play</span><span>App Store</span></p>
+    </div>
+    <div><h4>CUSTOMER SERVICE</h4><a href="#">Auction Tips</a><a href="#">FAQs</a><a href="#">Privacy Policy</a><a href="#">Account Deletion</a><a href="#">Warranty Policy</a><a href="#">Terms &amp; Conditions</a></div>
+    <div><h4>SOCIAL MEDIA</h4><a href="#">Facebook</a><a href="#">Instagram</a></div>
+    <div><h4>HELP &amp; INFO</h4><a href="#">FAQs</a><a href="#">How to Bid</a><a href="#">How to Buy</a><a href="#">How to Sell</a><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a><a href="#">Contact Us</a></div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

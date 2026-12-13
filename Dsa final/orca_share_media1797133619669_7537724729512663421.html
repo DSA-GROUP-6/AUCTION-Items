@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AUCTION | Account Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="container" id="container">
+
+        <!-- LOGIN FORM -->
+
+        <div class="form-container login-container">
+
+            <form id="loginForm">
+
+                <h1>Welcome back</h1>
+                <p class="subtitle">Sign in to your account to continue</p>
+
+                <label>EMAIL</label>
+                <input type="email" id="loginEmail"
+                    placeholder="you@example.com" required>
+
+                <label>PASSWORD</label>
+
+                <div class="password-box">
+                    <input type="password" id="loginPassword"
+                        placeholder="Enter your password" required>
+
+                    <button type="button" class="toggle-password"
+                        onclick="togglePassword('loginPassword', this)">
+                        Show
+                    </button>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="main-button">
+                    Sign in
+                </button>
+
+                <div class="separator">
+                    <span>OR</span>
+                </div>
+
+                <div class="social-buttons">
+                    <button type="button">G Google</button>
+                    <button type="button">◉ GitHub</button>
+                </div>
+
+                <p class="switch-text">
+                    No account?
+                    <a onclick="showRegister()">Create one free</a>
+                </p>
+
+            </form>
+
+        </div>
+
+
+        <!-- REGISTER FORM -->
+
+        <div class="form-container register-container">
+
+            <form id="registerForm">
+
+                <h1>Create account</h1>
+                <p class="subtitle">Join our online auction community</p>
+
+                <label>FULL NAME</label>
+                <input type="text" id="regName"
+                    placeholder="Enter your full name" required>
+
+                <label>EMAIL</label>
+                <input type="email" id="regEmail"
+                    placeholder="you@example.com" required>
+
+                <label>PASSWORD</label>
+
+                <div class="password-box">
+                    <input type="password" id="regPassword"
+                        placeholder="Create password" required>
+
+                    <button type="button" class="toggle-password"
+                        onclick="togglePassword('regPassword', this)">
+                        Show
+                    </button>
+                </div>
+
+                <label>CONFIRM PASSWORD</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm your password" required>
+
+                <button type="submit" class="main-button">
+                    Create account
+                </button>
+
+                <div class="separator">
+                    <span>OR</span>
+                </div>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <a onclick="showLogin()">Sign in</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+ 

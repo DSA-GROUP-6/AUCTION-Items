@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auction | Account login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="stage">
+    <section class="card" id="card">
+
+      <!-- light sliding panel (the "swoosh") -->
+      <div class="blob" aria-hidden="true"></div>
+
+      <!-- AUCTION info text: one copy for each side -->
+      <div class="info info--right" id="info-right">
+        <h2 class="info__title">AUCTION</h2>
+        <p class="info__text">AUCTION information</p>
+      </div>
+      <div class="info info--left" id="info-left" aria-hidden="true">
+        <h2 class="info__title">AUCTION</h2>
+        <p class="info__text">AUCTION information.......</p>
+      </div>
+
+      <!-- dark panel with the two forms -->
+      <div class="formbox">
+
+        <!-- ===== LOGIN ===== -->
+        <form class="pane pane--login" id="login-form" novalidate>
+          <h1 class="pane__title">Account login</h1>
+
+          <a href="#" class="social social--fb" aria-label="Continue with Facebook">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#1877F2" />
+              <path fill="#fff"
+                d="M26.5 48V29.5h6.2l.9-7.2h-7.1v-4.6c0-2.1.6-3.5 3.6-3.5h3.8V7.7c-.7-.1-2.9-.3-5.5-.3-5.4 0-9.1 3.3-9.1 9.3v5.6h-6.1v7.2h6.1V48z" />
+            </svg>
+          </a>
+          <a href="#" class="social social--g" aria-label="Continue with Google">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#fff" />
+              <g transform="translate(10 10) scale(.583)">
+                <path fill="#EA4335"
+                  d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                <path fill="#4285F4"
+                  d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                <path fill="#FBBC05"
+                  d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                <path fill="#34A853"
+                  d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+              </g>
+            </svg>
+          </a>
+
+          <label class="field field--l1">
+            <svg class="field__icon field__icon--mail" viewBox="0 0 28 20" aria-hidden="true" stroke-width="1.3">
+              <rect x="1" y="1" width="26" height="18" rx="1.5" />
+              <path d="M1.5 2l12.5 9.5L26.5 2" />
+            </svg>
+            <span class="sr-only">Email</span>
+            <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+          </label>
+          <label class="field field--l2">
+            <svg class="field__icon field__icon--lock" viewBox="0 0 22 26" aria-hidden="true" stroke-width="1.3">
+              <path d="M5.5 11V7.5a5.5 5.5 0 0111 0V11" />
+              <rect x="1.5" y="11" width="19" height="13.5" rx="1.5" />
+            </svg>
+            <span class="sr-only">Password</span>
+            <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+          </label>
+
+          <p class="message message--l" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn--small btn--l">Sign in</button>
+          <span class="or or--l">or</span>
+          <a href="#" class="btn btn--wide" data-go="register">Create Account</a>
+        </form>
+
+        <!-- ===== REGISTRATION ===== -->
+        <form class="pane pane--register" id="register-form" novalidate>
+          <h1 class="pane__title">Create account</h1>
+
+          <a href="#" class="social social--fb" aria-label="Sign up with Facebook">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#1877F2" />
+              <path fill="#fff"
+                d="M26.5 48V29.5h6.2l.9-7.2h-7.1v-4.6c0-2.1.6-3.5 3.6-3.5h3.8V7.7c-.7-.1-2.9-.3-5.5-.3-5.4 0-9.1 3.3-9.1 9.3v5.6h-6.1v7.2h6.1V48z" />
+            </svg>
+          </a>
+          <a href="#" class="social social--g" aria-label="Sign up with Google">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="24" fill="#fff" />
+              <g transform="translate(10 10) scale(.583)">
+                <path fill="#EA4335"
+                  d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                <path fill="#4285F4"
+                  d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                <path fill="#FBBC05"
+                  d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                <path fill="#34A853"
+                  d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+              </g>
+            </svg>
+          </a>
+
+          <label class="field field--r1">
+            <svg class="field__icon field__icon--user" viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.3">
+              <circle cx="12" cy="8" r="4.5" />
+              <path d="M3 22c0-5 4-8 9-8s9 3 9 8z" />
+            </svg>
+            <span class="sr-only">Username</span>
+            <input type="text" name="username" placeholder="Username" autocomplete="username" required>
+          </label>
+          <label class="field field--r2">
+            <svg class="field__icon field__icon--mail" viewBox="0 0 28 20" aria-hidden="true" stroke-width="1.3">
+              <rect x="1" y="1" width="26" height="18" rx="1.5" />
+              <path d="M1.5 2l12.5 9.5L26.5 2" />
+            </svg>
+            <span class="sr-only">Email</span>
+            <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+          </label>
+          <label class="field field--r3">
+            <svg class="field__icon field__icon--lock" viewBox="0 0 22 26" aria-hidden="true" stroke-width="1.3">
+              <path d="M5.5 11V7.5a5.5 5.5 0 0111 0V11" />
+              <rect x="1.5" y="11" width="19" height="13.5" rx="1.5" />
+            </svg>
+            <span class="sr-only">Password</span>
+            <input type="password" name="password" placeholder="Password" autocomplete="new-password" required>
+          </label>
+
+          <p class="message message--r" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn--small btn--r">Register</button>
+          <span class="or or--r">or</span>
+          <a href="#" class="btn btn--wide" data-go="login">Sign in</a>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const card = document.getElementById('card');
+    let busy = false;
+
+    // Slide between Login and Registration (same idea as the video).
+    function go(target) {
+      if (busy) return;
+      const toRegister = target === 'register';
+      if (card.classList.contains('active') === toRegister) return;
+      busy = true;
+      card.classList.add('curvy');                 // panel gets its big round edge while moving
+      card.classList.toggle('active', toRegister);
+      setTimeout(() => card.classList.remove('curvy'), 1300);   // back to straight edge
+      setTimeout(() => { busy = false; }, 1900);
+    }
+    document.querySelectorAll('[data-go]').forEach(el =>
+      el.addEventListener('click', e => { e.preventDefault(); go(el.dataset.go); }));
+
+    // Front-end checks + real requests sa server
+    const emailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+
+    async function post(url, body) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, error: data.error };
+      } catch {
+        return { ok: false, error: 'Cannot reach the server. Try again.' };
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target, msg = f.querySelector('.message'), btn = f.querySelector('button[type="submit"]');
+      if (!emailOk(f.email.value.trim())) { msg.textContent = 'Enter a valid email address.'; f.email.focus(); return; }
+      if (f.password.value.length < 6) { msg.textContent = 'Password must be at least 6 characters.'; f.password.focus(); return; }
+      msg.textContent = ''; btn.disabled = true;
+      const r = await post('/api/login', { login: f.email.value.trim(), password: f.password.value });
+      btn.disabled = false;
+      if (r.ok) location.href = '/home';
+      else msg.textContent = r.error || 'Could not sign in.';
+    });
+
+    document.getElementById('register-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target, msg = f.querySelector('.message'), btn = f.querySelector('button[type="submit"]');
+      if (f.username.value.trim().length < 1 || f.username.value.trim().length > 30) { msg.textContent = 'Username must be 1-30 characters.'; f.username.focus(); return; }
+      if (!emailOk(f.email.value.trim())) { msg.textContent = 'Enter a valid email address.'; f.email.focus(); return; }
+      if (f.password.value.length < 6) { msg.textContent = 'Password must be at least 6 characters.'; f.password.focus(); return; }
+      msg.textContent = ''; btn.disabled = true;
+      const r = await post('/api/register', {
+        username: f.username.value.trim(), email: f.email.value.trim(), password: f.password.value });
+      btn.disabled = false;
+      if (r.ok) { f.reset(); go('login'); }
+      else msg.textContent = r.error || 'Could not create the account.';
+    });
+  </script>
+</body>
+
+</html>

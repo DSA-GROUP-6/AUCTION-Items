@@ -1,0 +1,7 @@
+1. Install Node.js at MySQL.
+2. Sa MySQL: CREATE DATABASE auction_db; USE auction_db; tapos i-run ang schema.sql
+3. I-copy ang .env.example bilang .env at ilagay ang MySQL password mo.
+4. IMPORTANT: ilagay ang style.css ng design mo sa folder na public/ (katabi ng index.html)
+5. Sa terminal sa loob ng folder:  npm install
+6. npm start
+7. Buksan: http://localhost:3000

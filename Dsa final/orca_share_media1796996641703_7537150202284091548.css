@@ -1,0 +1,429 @@
+/* ------------------------------------------------------------------
+   Auction login / registration with sliding animation
+   auction-bg.jpg is the clean photo (no panels). The dark panel and the
+   light panel are real CSS, placed exactly where they were in the design.
+   Keep index.html, style.css and auction-bg.jpg in the same folder.
+------------------------------------------------------------------- */
+
+:root {
+  --dark: rgba(48, 47, 47, 0.86);
+  /* left panel  */
+  --light: rgba(176, 168, 170, 0.407);
+  /* right panel */
+  --pill: #d9d9d9;
+  --pill-hover: #ececec;
+  --ink: #1e1e1e;
+  --font-ui: "ABeeZee", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+
+  --form-w: 39.62%;
+  /* 288 / 727 : width of the dark panel   */
+  --info-w: 60.38%;
+  /* 439 / 727 : width of the light panel  */
+  --slide: 1.8s;
+  /* speed of the sliding panel            */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1e1d1b;
+  font-family: var(--font-ui);
+  color: #fff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- the photo ---------- */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 981 / 466));
+  aspect-ratio: 981 / 466;
+  container-type: inline-size;
+  /* text scales with the photo */
+  background: url("images\ \(6\).jpe") center / 100% 100% no-repeat;
+}
+
+/* ---------- the card (same place as the old panels) ---------- */
+.card {
+  position: absolute;
+  left: 12.95%;
+  top: 10.94%;
+  width: 74.11%;
+  height: 78.54%;
+  overflow: hidden;
+}
+
+/* light sliding panel */
+.blob {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 300%;
+  /* much wider than the card, like the video */
+  left: var(--form-w);
+  /* login: covers the right side  */
+  background: var(--light);
+  border-radius: 0;
+  transition: left var(--slide) ease-in-out, border-radius .5s ease-in-out;
+}
+
+.card.active .blob {
+  left: calc(var(--info-w) - 300%);
+}
+
+/* register: covers the left side */
+.card.curvy .blob {
+  border-radius: 15cqw;
+}
+
+/* big round edge while moving   */
+
+/* AUCTION text */
+.info {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--info-w);
+  text-align: center;
+  transition: left .6s ease-in-out 1.2s;
+}
+
+.info--right {
+  left: var(--form-w);
+}
+
+.info--left {
+  left: calc(-1 * var(--info-w));
+}
+
+/* waiting off-screen on the left */
+.card.active .info--right {
+  left: 100%;
+  transition-delay: 0s;
+}
+
+.card.active .info--left {
+  left: 0;
+}
+
+.info__title {
+  margin: 0;
+  padding-left: .6em;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16.7%;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2.6cqw;
+  line-height: 1.2;
+  letter-spacing: .6em;
+}
+
+.info__text {
+  margin: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 32.5%;
+  font-family: var(--font-serif);
+  font-size: .75cqw;
+}
+
+/* dark panel that holds the forms */
+.formbox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--form-w);
+  height: 100%;
+  background: var(--dark);
+  z-index: 1;
+  transition: left .5s ease-in-out 1s;
+}
+
+.card.active .formbox {
+  left: var(--info-w);
+}
+
+/* ---------- the two forms (cross-fade while the panel moves) ---------- */
+.pane {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease 1.2s, visibility 0s 1.2s;
+}
+
+.pane--register {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease 0s, visibility 0ms .25s;
+}
+
+.card.active .pane--login {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease 0s, visibility 0s .25s;
+}
+
+.card.active .pane--register {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .35s ease 1.2s, visibility 0s 1.2s;
+}
+
+.pane>* {
+  position: absolute;
+}
+
+.pane__title {
+  left: 0;
+  width: 100%;
+  top: 7%;
+  margin: 0;
+  text-align: center;
+  font-weight: 400;
+  font-size: 2.65cqw;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+
+.social {
+  display: block;
+  width: 2.5cqw;
+  height: 2.5cqw;
+  border-radius: 50%;
+  top: 19.9%;
+  transition: transform .15s ease;
+}
+
+.social svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.social:hover {
+  transform: scale(1.12);
+}
+
+.social--fb {
+  left: 36.8%;
+}
+
+.social--g {
+  left: 52.8%;
+}
+
+.field {
+  left: 13.5%;
+  width: 74.7%;
+  height: 9.8%;
+  display: block;
+}
+
+.field--l1 {
+  top: 35%;
+}
+
+.field--l2 {
+  top: 48.1%;
+}
+
+.field--r1 {
+  top: 32%;
+  height: 9.3%;
+}
+
+.field--r2 {
+  top: 42.5%;
+  height: 9.3%;
+}
+
+.field--r3 {
+  top: 53%;
+  height: 9.3%;
+}
+
+.field__icon {
+  position: absolute;
+  pointer-events: none;
+  fill: none;
+  stroke: #555;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.field__icon--mail {
+  left: .8cqw;
+  width: 2.7cqw;
+  height: 2cqw;
+}
+
+.field__icon--lock {
+  left: 1cqw;
+  width: 2.1cqw;
+  height: 2.5cqw;
+}
+
+.field__icon--user {
+  left: 1.1cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
+}
+
+.field input {
+  width: 100%;
+  height: 100%;
+  padding: 0 1.4cqw 0 3.9cqw;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.45cqw;
+}
+
+.field input::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.field input:focus {
+  outline: .2cqw solid #fff;
+  outline-offset: .2cqw;
+  background: var(--pill-hover);
+}
+
+.message {
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 1cqw;
+  color: #ffb3b3;
+  min-height: 1.2em;
+}
+
+.message--l {
+  top: 58.8%;
+}
+
+.message--r {
+  top: 63.4%;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.btn:hover {
+  background: var(--pill-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: .2cqw solid #fff;
+  outline-offset: .2cqw;
+}
+
+.btn--small {
+  left: 33.3%;
+  width: 34.7%;
+  height: 6.6%;
+  font-size: 1.4cqw;
+}
+
+.btn--l {
+  top: 65.8%;
+}
+
+.btn--r {
+  top: 67%;
+}
+
+.btn--wide {
+  left: 13.5%;
+  width: 74.7%;
+  top: 78.4%;
+  height: 9.8%;
+  font-size: 1.75cqw;
+}
+
+.or {
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 1.4cqw;
+  line-height: 1.2;
+}
+
+.or--l {
+  top: 73.2%;
+}
+
+.or--r {
+  top: 74.2%;
+}
+
+/* ---------- phones: enlarge the photo so the card fills the screen ---------- */
+@media (max-width: 700px) {
+  .stage {
+    width: 135vw;
+    margin-left: -9vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slide: .01s;
+  }
+
+  .formbox,
+  .info,
+  .pane,
+  .blob {
+    transition-duration: .01s !important;
+    transition-delay: 0s !important;
+  }
+}
