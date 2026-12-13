@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookshelf</title>
+  <link rel="stylesheet" href="Book.css">
+</head>
+
+<body>
+  <main>
+    <h1>Bookshelf</h1>
+    <p class="sub">Books you own, stored by a C++ server.</p>
+
+    <form id="add-form">
+      <input id="title" name="title" placeholder="Title" required>
+      <input id="author" name="author" placeholder="Author">
+      <button type="submit">Add book</button>
+    </form>
+    <p id="error" role="alert"></p>
+
+    <ul id="list"></ul>
+    <p id="empty" hidden>No books yet. Add your first one above.</p>
+  </main>
+
+  <script>
+    const list = document.getElementById('list');
+    const empty = document.getElementById('empty');
+    const errorEl = document.getElementById('error');
+
+    async function load() {
+      const books = await (await fetch('/api/books')).json();
+      list.innerHTML = '';
+      empty.hidden = books.length > 0;
+      for (const b of books) {
+        const li = document.createElement('li');
+        const info = document.createElement('div');
+        const t = document.createElement('strong'); t.textContent = b.title;
+        const a = document.createElement('span'); a.textContent = b.author || 'Unknown author';
+        info.append(t, a);
+        const del = document.createElement('button');
+        del.className = 'remove'; del.textContent = 'Remove';
+        del.setAttribute('aria-label', 'Remove ' + b.title);
+        del.onclick = async () => { await fetch('/api/books/' + b.id, { method: 'DELETE' }); load(); };
+        li.append(info, del);
+        list.append(li);
+      }
+    }
+
+    document.getElementById('add-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.textContent = '';
+      const res = await fetch('/api/books', { method: 'POST', body: new URLSearchParams(new FormData(e.target)) });
+      if (!res.ok) { errorEl.textContent = (await res.json()).error; return; }
+      e.target.reset(); document.getElementById('title').focus(); load();
+    });
+
+    load();
+  </script>
+</body>
+
+</html>

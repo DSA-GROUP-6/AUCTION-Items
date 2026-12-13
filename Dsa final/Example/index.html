@@ -1,0 +1,409 @@
+Home
+ · HTML
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/d6a5613adf.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Home Page Auction</title>
+</head>
+ 
+<body>
+ 
+    <div class="main">
+        <div class="navbar">
+            <h2 class="logo">Auction</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">LIVE</a></li>
+                <li><a href="#items">ITEM</a></li>
+                <li><a href="#">LIST</a></li>
+                <li><a href="login.html">ACCOUNT</a></li>
+            </ul>
+        </div>
+        <div class="search-box">
+            <input class="search-txt" type="text" name="" placeholder="Type to search">
+            <a class="search-btn" href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+        </div>
+ 
+        <div class="welcome">
+            <h1>WELCOME TO<br>AUCTION</h1>
+ 
+            <p>
+                Discover exciting items and amazing deals!
+                Join our online auction platform, explore
+                different products, place your bids, and
+                win the items you love.
+            </p>
+ 
+            <div class="auction-info">
+                <h3>Bid More. Win More.</h3>
+                <p>
+                    Experience online bidding and find
+                    unique products at great prices.
+                </p>
+            </div>
+        </div>
+ 
+        <!-- LOGIN CARD (center-right) -->
+        <div class="login-card">
+ 
+            <!-- SIGN IN VIEW -->
+            <div id="view-signin">
+                <h2>Welcome back</h2>
+                <p class="login-subtitle">Sign in to your account to continue</p>
+ 
+                <form id="login-form" novalidate>
+                    <div class="login-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+                        <p class="login-error" data-for="email"></p>
+                    </div>
+ 
+                    <div class="login-field">
+                        <label for="password">Password</label>
+                        <div class="login-input-wrap">
+                            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+                            <button type="button" class="toggle-pass" data-target="password">Show</button>
+                        </div>
+                        <p class="login-error" data-for="password"></p>
+                    </div>
+ 
+                    <div class="login-row">
+                        <label class="remember">
+                            <input type="checkbox" id="remember"> Remember me
+                        </label>
+                        <a href="#" id="forgot">Forgot password?</a>
+                    </div>
+ 
+                    <button type="submit" class="btn-signin">Sign in</button>
+                    <p class="login-message" id="msg-signin" role="status" aria-live="polite"></p>
+                </form>
+ 
+                <div class="login-divider">OR</div>
+ 
+                <div class="login-social">
+                    <button type="button" class="btn-social">G Google</button>
+                    <button type="button" class="btn-social">&#9673; GitHub</button>
+                </div>
+ 
+                <p class="login-signup">No account? <a href="#" id="go-signup">Create one free</a></p>
+            </div>
+ 
+            <!-- CREATE ACCOUNT VIEW -->
+            <div id="view-signup" hidden>
+                <h2>Create account</h2>
+                <p class="login-subtitle">Join the auction and start bidding</p>
+ 
+                <form id="signup-form" novalidate>
+                    <div class="login-field">
+                        <label for="su-name">Full name</label>
+                        <input type="text" id="su-name" placeholder="Juan Dela Cruz" autocomplete="name">
+                        <p class="login-error" data-for="su-name"></p>
+                    </div>
+ 
+                    <div class="login-field">
+                        <label for="su-email">Email</label>
+                        <input type="email" id="su-email" placeholder="you@example.com" autocomplete="email">
+                        <p class="login-error" data-for="su-email"></p>
+                    </div>
+ 
+                    <div class="login-field">
+                        <label for="su-password">Password</label>
+                        <div class="login-input-wrap">
+                            <input type="password" id="su-password" placeholder="At least 8 characters" autocomplete="new-password">
+                            <button type="button" class="toggle-pass" data-target="su-password">Show</button>
+                        </div>
+                        <p class="login-error" data-for="su-password"></p>
+                    </div>
+ 
+                    <div class="login-field">
+                        <label for="su-confirm">Confirm password</label>
+                        <input type="password" id="su-confirm" placeholder="Re-enter your password" autocomplete="new-password">
+                        <p class="login-error" data-for="su-confirm"></p>
+                    </div>
+ 
+                    <div class="login-field">
+                        <label class="remember">
+                            <input type="checkbox" id="su-terms"> I agree to the terms and conditions
+                        </label>
+                        <p class="login-error" data-for="su-terms"></p>
+                    </div>
+ 
+                    <button type="submit" class="btn-signin">Create account</button>
+                    <p class="login-message" id="msg-signup" role="status" aria-live="polite"></p>
+                </form>
+ 
+                <p class="login-signup">Already have an account? <a href="#" id="go-signin">Sign in</a></p>
+            </div>
+ 
+        </div>
+ 
+        <!-- Scroll arrow -->
+        <a href="#items" class="scroll-down" aria-label="Scroll down to featured items">
+            Scroll
+            <span></span>
+        </a>
+ 
+    </div>
+ 
+    <!-- FEATURED ITEMS (appear while scrolling) -->
+    <section class="items" id="items">
+        <div class="items-head">
+            <p class="eyebrow">Live now</p>
+            <h2>Featured Items</h2>
+            <p>Browse rare finds, fine art and collectibles. Sign in and place your bid before the clock runs out.</p>
+        </div>
+ 
+        <div class="items-grid">
+ 
+            <article class="item-card" style="--i:0">
+                <div class="item-img"><img src="images/car.jpg" alt="White and gold hypercar" loading="lazy"></div>
+                <div class="item-body">
+                    <p class="item-cat">Vehicles</p>
+                    <h3>Gold &amp; White Hypercar</h3>
+                    <div class="item-meta">
+                        <div><small>Current bid</small><strong>$1,250,000</strong></div>
+                        <div><small>Ends in</small><strong class="timer" data-hours="26">--:--:--</strong></div>
+                    </div>
+                    <button type="button" class="btn-bid">Place bid</button>
+                </div>
+            </article>
+ 
+            <article class="item-card" style="--i:1">
+                <div class="item-img"><img src="images/painting-sunset.jpg" alt="Painting of a river at sunset with mountains" loading="lazy"></div>
+                <div class="item-body">
+                    <p class="item-cat">Art</p>
+                    <h3>Sunset River Painting</h3>
+                    <div class="item-meta">
+                        <div><small>Current bid</small><strong>$350</strong></div>
+                        <div><small>Ends in</small><strong class="timer" data-hours="5">--:--:--</strong></div>
+                    </div>
+                    <button type="button" class="btn-bid">Place bid</button>
+                </div>
+            </article>
+ 
+            <article class="item-card" style="--i:2">
+                <div class="item-img"><img src="images/painting-park.jpg" alt="Colorful painting of two people walking under autumn trees" loading="lazy"></div>
+                <div class="item-body">
+                    <p class="item-cat">Art</p>
+                    <h3>Colorful Park Walk</h3>
+                    <div class="item-meta">
+                        <div><small>Current bid</small><strong>$1,200</strong></div>
+                        <div><small>Ends in</small><strong class="timer" data-hours="12">--:--:--</strong></div>
+                    </div>
+                    <button type="button" class="btn-bid">Place bid</button>
+                </div>
+            </article>
+ 
+            <article class="item-card" style="--i:3">
+                <div class="item-img"><img src="images/coin.jpg" alt="Ancient silver coin with a head in a lion-skin headdress" loading="lazy"></div>
+                <div class="item-body">
+                    <p class="item-cat">Collectibles</p>
+                    <h3>Ancient Silver Coin</h3>
+                    <div class="item-meta">
+                        <div><small>Current bid</small><strong>$4,800</strong></div>
+                        <div><small>Ends in</small><strong class="timer" data-hours="48">--:--:--</strong></div>
+                    </div>
+                    <button type="button" class="btn-bid">Place bid</button>
+                </div>
+            </article>
+ 
+        </div>
+    </section>
+ 
+    <footer class="site-footer">&copy; 2026 Auction. All rights reserved.</footer>
+ 
+    <script src="auth.js"></script>
+    <script>
+        // Page to open after a successful sign in
+        const AFTER_LOGIN = "home.html";
+ 
+        const viewSignin = document.getElementById("view-signin");
+        const viewSignup = document.getElementById("view-signup");
+ 
+        // ---------- Switch between Sign in and Create account ----------
+        function showView(name) {
+            viewSignin.hidden = name !== "signin";
+            viewSignup.hidden = name !== "signup";
+        }
+ 
+        document.getElementById("go-signup").addEventListener("click", e => {
+            e.preventDefault();
+            showView("signup");
+        });
+        document.getElementById("go-signin").addEventListener("click", e => {
+            e.preventDefault();
+            showView("signin");
+        });
+ 
+        // ---------- Show / Hide password (works for every password field) ----------
+        document.querySelectorAll(".toggle-pass").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const input = document.getElementById(btn.dataset.target);
+                const hidden = input.type === "password";
+                input.type = hidden ? "text" : "password";
+                btn.textContent = hidden ? "Hide" : "Show";
+            });
+        });
+ 
+        // ---------- Helpers ----------
+        const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+ 
+        function setError(id, text) {
+            const msg = document.querySelector('[data-for="' + id + '"]');
+            const el = document.getElementById(id);
+            if (msg) msg.textContent = text || "";
+            if (el && el.type !== "checkbox") el.classList.toggle("invalid", !!text);
+            return !text;
+        }
+ 
+        function setMessage(id, text, ok) {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.className = "login-message " + (text ? (ok ? "ok" : "bad") : "");
+        }
+ 
+        // ---------- Sign in ----------
+        document.getElementById("login-form").addEventListener("submit", async e => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            const pass = document.getElementById("password").value;
+            const remember = document.getElementById("remember").checked;
+ 
+            const valid = [
+                setError("email", !email ? "Enter your email." : !emailOk(email) ? "Enter a valid email address." : ""),
+                setError("password", !pass ? "Enter your password." : "")
+            ].every(Boolean);
+            if (!valid) return;
+ 
+            const btn = e.target.querySelector(".btn-signin");
+            btn.disabled = true;
+            btn.textContent = "Signing in...";
+ 
+            const res = await sendToServer("login", { email, password: pass, remember });
+ 
+            btn.disabled = false;
+            btn.textContent = "Sign in";
+ 
+            if (res.ok) {
+                setMessage("msg-signin", "Signed in. Redirecting...", true);
+                setTimeout(() => { window.location.href = AFTER_LOGIN; }, 800);
+            } else {
+                setMessage("msg-signin", res.error || "Incorrect email or password.", false);
+            }
+        });
+ 
+        // ---------- Create account ----------
+        document.getElementById("signup-form").addEventListener("submit", async e => {
+            e.preventDefault();
+            const name = document.getElementById("su-name").value.trim();
+            const email = document.getElementById("su-email").value.trim();
+            const pass = document.getElementById("su-password").value;
+            const confirm = document.getElementById("su-confirm").value;
+            const terms = document.getElementById("su-terms").checked;
+ 
+            const valid = [
+                setError("su-name", !name ? "Enter your full name." : ""),
+                setError("su-email", !email ? "Enter your email." : !emailOk(email) ? "Enter a valid email address." : ""),
+                setError("su-password", pass.length < 8 ? "Use at least 8 characters." : ""),
+                setError("su-confirm", confirm !== pass ? "Passwords do not match." : ""),
+                setError("su-terms", !terms ? "Accept the terms to continue." : "")
+            ].every(Boolean);
+            if (!valid) return;
+ 
+            const btn = e.target.querySelector(".btn-signin");
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+ 
+            const res = await sendToServer("register", { name, email, password: pass });
+ 
+            btn.disabled = false;
+            btn.textContent = "Create account";
+ 
+            if (res.ok) {
+                setMessage("msg-signup", "Account created. You can now sign in.", true);
+                e.target.reset();
+                setTimeout(() => {
+                    setMessage("msg-signup", "", true);
+                    showView("signin");
+                    document.getElementById("email").focus();
+                }, 1400);
+            } else {
+                setMessage("msg-signup", res.error || "Could not create the account. Try again.", false);
+            }
+        });
+ 
+        // ---------- Forgot password ----------
+        document.getElementById("forgot").addEventListener("click", e => {
+            e.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            if (!emailOk(email)) {
+                setError("email", "Enter your email above, then select Forgot password.");
+                document.getElementById("email").focus();
+                return;
+            }
+            setError("email", "");
+            setMessage("msg-signin", "If an account exists for " + email + ", a reset link will be sent.", true);
+        });
+    </script>
+ 
+    <script>
+        // ---------- Cards fade in while scrolling ----------
+        const cards = document.querySelectorAll(".item-card");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            cards.forEach(card => observer.observe(card));
+        } else {
+            cards.forEach(card => card.classList.add("visible"));
+        }
+ 
+        // ---------- Countdown timers (sample times) ----------
+        const timers = document.querySelectorAll(".timer");
+        const endTimes = [...timers].map(t => Date.now() + Number(t.dataset.hours) * 3600 * 1000);
+ 
+        function tick() {
+            timers.forEach((el, i) => {
+                const left = Math.max(0, endTimes[i] - Date.now());
+                const h = String(Math.floor(left / 3600000)).padStart(2, "0");
+                const m = String(Math.floor(left % 3600000 / 60000)).padStart(2, "0");
+                const s = String(Math.floor(left % 60000 / 1000)).padStart(2, "0");
+                el.textContent = h + ":" + m + ":" + s;
+            });
+        }
+        tick();
+        setInterval(tick, 1000);
+ 
+        // ---------- Place bid: must be signed in ----------
+        document.querySelectorAll(".btn-bid").forEach(btn => {
+            btn.addEventListener("click", () => {
+                if (!getCurrentUser()) {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    showView("signin");
+                    setMessage("msg-signin", "Sign in to place a bid.", false);
+                    return;
+                }
+                // TODO: send the bid to your server here
+                btn.textContent = "Bid placed \u2713";
+                btn.disabled = true;
+            });
+        });
+    </script>
+</body>
+ 
+</html>
